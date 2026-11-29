@@ -34,7 +34,7 @@ Explanation: No triplet in the array sums to 24.
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-20T09:26:15.883Z  
+**Submitted:** 2026-11-29T15:47:25.005Z  
 
 ```cpp
 class Solution {
@@ -43,10 +43,8 @@ class Solution {
         // Code Here
         int n=arr.size();
         sort(arr.begin(),arr.end());
-        
         for(int i=0;i<n-2;i++){
             int start=i+1,end=n-1,newTarget=target-arr[i];
-            
             while(start<end){
                 if(arr[start]+arr[end]==newTarget){
                     return true;
