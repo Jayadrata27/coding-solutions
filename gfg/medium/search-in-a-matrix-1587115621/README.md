@@ -33,15 +33,15 @@ Explanation: 101 is present in the matrix.
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-29T07:05:47.707Z  
+**Submitted:** 2026-11-29T07:15:53.709Z  
 
 ```cpp
 class Solution {
   public:
     bool searchMatrix(vector<vector<int>> &mat, int x) {
         // code here
-        long long int rowStart=0,rowEnd=mat.size();
-        long long int colEnd=mat[0].size(),colStart=colEnd-1;
+         int rowStart=0,rowEnd=mat.size();
+         int colEnd=mat[0].size(),colStart=colEnd-1;
         while(rowStart<rowEnd && colStart>=0){
             if(mat[rowStart][colStart]==x){
                 return true;
