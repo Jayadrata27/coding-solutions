@@ -45,36 +45,35 @@ Explanation: We can use baskets 1 and 1000000000.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 43 ms (beats 91.30%)  
-**Memory:** 61.6 MB (beats 78.92%)  
-**Submitted:** 2026-11-19T19:55:39.375Z  
+**Runtime:** 50 ms (beats 48.91%)  
+**Memory:** 61.5 MB (beats 92.23%)  
+**Submitted:** 2026-11-29T14:59:09.586Z  
 
 ```cpp
 class Solution {
 public:
-bool isMagnetPossible(int minDistance,vector<int>& position, int m){
-    int n=position.size();
-    int count=1,busketPosition=position[0];
-    for(int i=1;i<n;i++){
-        if(position[i]-busketPosition>=minDistance){
-            count++;
-            busketPosition=position[i];
-        }
-    }
-    return count>=m;
-}
-    int maxDistance(vector<int>& position, int m) {
-        int n=position.size();
-        sort(position.begin(),position.end());
-        int start=1,end=position[n-1]-position[0],ans;
-        while(start<=end){
-            int mid=start+(end-start)/2;
-            if(isMagnetPossible(mid,position,m)){
-                ans=mid;
-                start=mid+1;
+    bool isMagneticForcePossible(int minDist, vector<int>& position, int m) {
+        int n = position.size();
+        int ballCount = 1, bucketPosition = position[0];
+        for (int i = 1; i < n; i++) {
+            if (position[i] - bucketPosition >= minDist) {
+                ballCount++;
+                bucketPosition = position[i];
             }
-            else{
-                end=mid-1;
+        }
+        return ballCount >= m;
+    }
+    int maxDistance(vector<int>& position, int m) {
+        int n = position.size();
+        sort(position.begin(),position.end());
+        int start = 1, end = position[n - 1] - position[0], ans = INT_MAX;
+        while (start <= end) {
+            int mid = start + (end - start) / 2;
+            if (isMagneticForcePossible(mid, position, m)) {
+                ans = mid;
+                start = mid + 1;
+            } else {
+                end = mid - 1;
             }
         }
         return ans;
