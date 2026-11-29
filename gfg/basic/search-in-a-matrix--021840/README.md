@@ -1,0 +1,58 @@
+# Search in Matrix
+
+![Difficulty](https://img.shields.io/badge/Difficulty-Basic-red)
+
+## Problem
+
+Given a 2D integer array  **mat[][]**  and a number  **x**, find whether element x is present in the matrix or not.
+
+ **Examples:** 
+
+```
+Input: mat[][] = [[6, 23, 21], [4, 45, 32], [69, 11, 87]], x = 32
+Output: true
+Explanation: 32 is present in the matrix.
+
+```
+
+```
+Input: mat[][] = [[14, 34, 23, 95, 43, 28]], x = 55
+Output: false
+Explanation: 55 is not present in the matrix.
+
+```
+
+```
+Input: mat[][] = [[87, 9, 99], [101, 3, 111]], x = 101
+Output: true
+Explanation: 101 is present in the matrix.
+```
+
+## Solution
+
+**Language:** C++  
+**Runtime:** N/A  
+**Memory:** N/A  
+**Submitted:** 2026-11-29T06:58:46.314Z  
+
+```cpp
+class Solution {
+  public:
+    bool searchMatrix(vector<vector<int>> &mat, int x) {
+        // code here
+        int row=mat.size(),col=mat[0].size();
+        for(int i=0;i<row;i++){
+            for(int j=0;j<col;j++){
+                if(mat[i][j]==x){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+};
+```
+
+---
+
+[View on GeeksforGeeks](https://practice.geeksforgeeks.org/problems/search-in-a-matrix--021840/1)
