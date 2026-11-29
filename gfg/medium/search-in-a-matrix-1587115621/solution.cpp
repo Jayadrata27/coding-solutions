@@ -2,12 +2,17 @@ class Solution {
   public:
     bool searchMatrix(vector<vector<int>> &mat, int x) {
         // code here
-        int row=mat.size(),col=mat[0].size();
-        for(int i=0;i<row;i++){
-            for(int j=0;j<col;j++){
-                if(mat[i][j]==x){
-                    return true;
-                }
+        long long int rowStart=0,rowEnd=mat.size();
+        long long int colEnd=mat[0].size(),colStart=colEnd-1;
+        while(rowStart<rowEnd && colStart>=0){
+            if(mat[rowStart][colStart]==x){
+                return true;
+            }
+            else if(mat[rowStart][colStart]<x){
+                rowStart++;
+            }
+            else{
+                colStart--;
             }
         }
         return false;
