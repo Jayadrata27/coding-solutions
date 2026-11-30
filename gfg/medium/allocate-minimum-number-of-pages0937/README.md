@@ -36,7 +36,7 @@ Explanation: Since there are more students than total books, it's impossible to 
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-09T04:06:13.717Z  
+**Submitted:** 2026-11-30T13:49:46.796Z  
 
 ```cpp
 #define ll long long 
@@ -57,7 +57,7 @@ class Solution {
     int findPages(vector<int> &arr, int k) {
         // code here
         int n=arr.size();
-        
+    
         if(k>n){
             return -1;
         }
