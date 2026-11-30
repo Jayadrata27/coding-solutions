@@ -45,9 +45,9 @@ Explanation: We can use baskets 1 and 1000000000.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 50 ms (beats 48.91%)  
-**Memory:** 61.5 MB (beats 92.23%)  
-**Submitted:** 2026-11-29T14:59:09.586Z  
+**Runtime:** 44 ms (beats 88.18%)  
+**Memory:** 61.8 MB (beats 5.26%)  
+**Submitted:** 2026-11-30T14:06:32.296Z  
 
 ```cpp
 class Solution {
@@ -56,7 +56,7 @@ public:
         int n = position.size();
         int ballCount = 1, bucketPosition = position[0];
         for (int i = 1; i < n; i++) {
-            if (position[i] - bucketPosition >= minDist) {
+            if (position[i] - bucketPosition >=minDist) {
                 ballCount++;
                 bucketPosition = position[i];
             }
