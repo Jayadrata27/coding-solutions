@@ -43,36 +43,34 @@ Explanation: There is only one painter, so the painter must paint all boards seq
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-06T14:06:37.827Z  
+**Submitted:** 2026-12-01T06:28:47.985Z  
 
 ```cpp
 class Solution {
   public:
-  bool isPaintPossible(int maxPaint,vector<int>& arr,int k){
+  bool isPaintPossible(int maxPaint,vector<int>& arr, int k){
       int n=arr.size();
-      int count=1,paint=arr[0];
+      int count=1,boardLength=arr[0];
       for(int i=1;i<n;i++){
-          paint+=arr[i];
-          
-          if(paint>maxPaint){
+          boardLength+=arr[i];
+          if(boardLength>maxPaint){
               count++;
-              paint=arr[i];
+              boardLength=arr[i];
           }
       }
       return count<=k;
   }
+  
     int minTime(vector<int>& arr, int k) {
         // code here
         int n=arr.size();
-        
-        int start=0,end=0,ans;
+        int start=0,end=0,ans=INT_MAX;
         for(int i=0;i<n;i++){
             start=max(start,arr[i]);
-            end=end+arr[i];
+            end+=arr[i];
         }
         while(start<=end){
             int mid=start+(end-start)/2;
-            
             if(isPaintPossible(mid,arr,k)){
                 ans=mid;
                 end=mid-1;
