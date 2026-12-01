@@ -25,7 +25,7 @@ Explanation: After rotating clock-wise 3 comes in first position.
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-10-28T04:45:38.258Z  
+**Submitted:** 2026-12-01T05:29:55.385Z  
 
 ```cpp
 class Solution {
