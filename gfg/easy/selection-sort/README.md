@@ -4,7 +4,7 @@
 
 ## Problem
 
-Given an array  **arr**, use  **selection sort** to sort arr[] in increasing order.
+Given an array  **arr[]**, use selection sort to sort arr[] in increasing order.
 
  **Examples :** 
 
@@ -30,7 +30,7 @@ Output: [14, 20, 30, 31, 38]
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-10-12T18:01:26.552Z  
+**Submitted:** 2026-12-02T19:52:59.396Z  
 
 ```cpp
 class Solution {
@@ -41,13 +41,13 @@ class Solution {
         for(int i=0;i<n;i++){
             int index=i;
             for(int j=i+1;j<n;j++){
-              if(arr[j]<arr[index]){
-                  index=j;
-              }
+                if(arr[index]>arr[j]){
+                    index=j;
+                }
             }
-            swap(arr[index],arr[i]);
+             swap(arr[index],arr[i]);
         }
-        
+      
     }
 };
 ```
