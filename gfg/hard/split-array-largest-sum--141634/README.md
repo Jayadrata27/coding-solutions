@@ -26,7 +26,7 @@ Explanation: Splitting the array as [1, 1] and [2] is optimal. This results in a
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T21:20:22.228Z  
+**Submitted:** 2026-12-02T21:21:47.725Z  
 
 ```cpp
 class Solution {
