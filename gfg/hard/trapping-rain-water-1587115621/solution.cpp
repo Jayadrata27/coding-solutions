@@ -3,27 +3,29 @@ class Solution {
     int maxWater(vector<int> &arr) {
         // code here
         int n=arr.size();
-        vector<int>leftMax(n,0);
-        vector<int>rightMax(n,0);
-        // Prefix Sum
-        leftMax[0]=arr[0];
-        for(int i=1;i<n;i++){
-            leftMax[i]=max(leftMax[i-1],arr[i]);
-        }
-        // Suffix Sum
-        rightMax[n-1]=arr[n-1];
-        for(int i=n-2;i>=0;i--){
-            rightMax[i]=max(rightMax[i+1],arr[i]);
-        }
-
-        int totalSum=0;
-        for(int i=1;i<n-1;i++){
-            int minLeftRight=min(leftMax[i-1],rightMax[i+1]);
-            if(minLeftRight>arr[i]){
-                totalSum+=minLeftRight-arr[i];
+        int left=0,right=n-1;
+        int leftMax=0,rightMax=0;
+        int totalWater=0;
+        while(left<right){
+            if(arr[left]<arr[right]){
+                if(leftMax>arr[left]){
+                    totalWater+=leftMax-arr[left];
+                }
+                else{
+                    leftMax=arr[left];
+                }
+                left++;
+            }
+            else{
+                if(rightMax>arr[right]){
+                    totalWater+=rightMax-arr[right];
+                }
+                else{
+                    rightMax=arr[right];
+                }
+                right--;
             }
         }
-        return totalSum;
-
+        return totalWater;
     }
 };
