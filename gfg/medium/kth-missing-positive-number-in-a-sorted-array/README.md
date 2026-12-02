@@ -33,7 +33,7 @@ Explanation: Missing are 1, 2, 4, 6… and 2nd missing number is 2.
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-04T15:11:28.274Z  
+**Submitted:** 2026-12-02T19:18:37.018Z  
 
 ```cpp
 class Solution {
@@ -41,11 +41,9 @@ class Solution {
     int kthMissing(vector<int> &arr, int k) {
         // code here
         int n=arr.size();
-        int start=0,end=n-1;
-        int ans=n;
+        int start=0,end=n-1,ans=n;
         while(start<=end){
             int mid=start+(end-start)/2;
-            
             if(arr[mid]-(mid+1)<k){
                 start=mid+1;
             }
@@ -55,6 +53,7 @@ class Solution {
             }
         }
         return ans+k;
+        
     }
 };
 ```
