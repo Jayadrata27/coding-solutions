@@ -10,6 +10,8 @@ Given an integer array `nums`, move all `0`'s to the end of it while maintaining
 
  
 
+Original
+C++
  **Example 1:** 
 
 ```
@@ -40,9 +42,9 @@ Output: [0]
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 8.4 MB  
-**Submitted:** 2026-10-28T04:43:42.001Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 23.9 MB (beats 38.30%)  
+**Submitted:** 2026-12-03T06:54:48.824Z  
 
 ```cpp
 class Solution {
@@ -51,15 +53,14 @@ public:
         int n=nums.size();
         int j=0;
         for(int i=0;i<n;i++){
-          if(nums[i]!=0){
-             nums[j]=nums[i];
-             j++;
-          }
+            if(nums[i]!=0){
+                nums[j]=nums[i];
+                j++;
+            }
         }
         while(j<n){
             nums[j++]=0;
         }
-     
     }
 };
 ```
