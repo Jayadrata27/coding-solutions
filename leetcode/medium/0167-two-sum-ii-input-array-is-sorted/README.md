@@ -56,30 +56,32 @@ Explanation: The sum of -1 and 0 is -1. Therefore index1 = 1, index2 = 2. We ret
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 25.5 MB (beats 81.61%)  
-**Submitted:** 2026-11-20T08:38:24.217Z  
+**Runtime:** 1 ms (beats 26.90%)  
+**Memory:** 25.5 MB (beats 73.90%)  
+**Submitted:** 2026-12-03T07:09:15.024Z  
 
 ```cpp
 class Solution {
 public:
     vector<int> twoSum(vector<int>& numbers, int target) {
-        int n = numbers.size();
-        vector<int> ans;
-        int start = 0, end = n - 1;
-        while (start <= end) {
-            if (numbers[start] + numbers[end] == target) {
-                ans.push_back(start + 1);
-                ans.push_back(end + 1);
+         vector<int>ans;
+         int n=numbers.size();
+         int start=0,end=n-1;
+         while(start<end){
+            if(numbers[start]+numbers[end]==target){
+                ans.push_back(start+1);
+                ans.push_back(end+1);
+                
                 return ans;
             }
-             else if (numbers[start] + numbers[end] < target) {
+            else if(numbers[start]+numbers[end]<target){
                 start++;
-            } else {
+            }
+            else{
                 end--;
             }
-        }
-       return ans;
+         }
+         return ans;
     }
 };
 ```
