@@ -32,7 +32,7 @@ Explanation: The subarray [5, 4, 1, 7, 8] has the largest sum 25.
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-23T20:33:51.155Z  
+**Submitted:** 2026-12-03T06:35:38.320Z  
 
 ```cpp
 class Solution {
@@ -40,8 +40,8 @@ class Solution {
     int maxSubarraySum(vector<int> &arr) {
         // Code here
         int n=arr.size();
-        int ans=INT_MIN;
         int subSum=0;
+        int ans=INT_MIN;
         for(int i=0;i<n;i++){
             if(subSum<0){
                 subSum=arr[i];
