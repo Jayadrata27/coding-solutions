@@ -35,7 +35,7 @@ Explanation: If we rotate "ab" by two place in any direction, we always get "ab"
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-04T09:45:30.755Z  
+**Submitted:** 2026-12-04T09:46:57.043Z  
 
 ```cpp
 class Solution {
