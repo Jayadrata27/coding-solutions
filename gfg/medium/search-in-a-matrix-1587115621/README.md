@@ -33,24 +33,19 @@ Explanation: 101 is present in the matrix.
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-29T07:15:53.709Z  
+**Submitted:** 2026-12-05T07:28:27.087Z  
 
 ```cpp
 class Solution {
   public:
     bool searchMatrix(vector<vector<int>> &mat, int x) {
         // code here
-         int rowStart=0,rowEnd=mat.size();
-         int colEnd=mat[0].size(),colStart=colEnd-1;
-        while(rowStart<rowEnd && colStart>=0){
-            if(mat[rowStart][colStart]==x){
-                return true;
-            }
-            else if(mat[rowStart][colStart]<x){
-                rowStart++;
-            }
-            else{
-                colStart--;
+        int rowSize=mat.size(),colSize=mat[0].size();
+        for(int i=0;i<rowSize;i++){
+            for(int j=0;j<colSize;j++){
+                if(mat[i][j]==x){
+                    return true;
+                }
             }
         }
         return false;
