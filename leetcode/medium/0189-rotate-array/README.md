@@ -8,6 +8,8 @@ Given an integer array `nums`, rotate the array to the right by `k` steps, where
 
  
 
+Original
+C++
  **Example 1:** 
 
 ```
@@ -49,39 +51,21 @@ rotate 2 steps to the right: [3,99,-1,-100]
 ## Solution
 
 **Language:** C++  
-**Runtime:** 3 ms (beats 68.70%)  
-**Memory:** 263.5 MB (beats 11.01%)  
-**Submitted:** 2026-11-02T03:16:07.673Z  
+**Runtime:** 16 ms (beats 7.09%)  
+**Memory:** 263.2 MB (beats 79.94%)  
+**Submitted:** 2026-12-05T07:33:13.825Z  
 
 ```cpp
 class Solution {
 public:
     void rotate(vector<int>& nums, int k) {
         int n=nums.size();
-        k=k%n;
-        int i=0,j=n-1;
-        while(i<=j){
-            int temp=nums[i];
-            nums[i]=nums[j];
-            nums[j]=temp;
-            i++;
-            j--;
+        vector<int>ans(n,0);
+        for(int i=0;i<n;i++){
+            ans[(i+k)%n]=nums[i];
         }
-        i=0,j=k-1;
-         while(i<=j){
-            int temp=nums[i];
-            nums[i]=nums[j];
-            nums[j]=temp;
-            i++;
-            j--;
-        }
-        i=k,j=n-1;
-        while(i<=j){
-            int temp=nums[i];
-            nums[i]=nums[j];
-            nums[j]=temp;
-            i++;
-            j--;
+        for(int i=0;i<n;i++){
+            nums[i]=ans[i];
         }
     }
 };
