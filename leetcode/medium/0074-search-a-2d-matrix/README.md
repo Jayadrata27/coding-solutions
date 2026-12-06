@@ -45,20 +45,20 @@ Output: false
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 13.3 MB (beats 30.28%)  
-**Submitted:** 2026-11-29T10:11:12.042Z  
+**Runtime:** 0 ms  
+**Memory:** 8.3 MB  
+**Submitted:** 2026-12-06T08:12:22.071Z  
 
 ```cpp
 class Solution {
 public:
     bool searchMatrix(vector<vector<int>>& matrix, int target) {
-        int rowSize=matrix.size(),colSize=matrix[0].size();
+        int rowSize=matrix.size(), colSize=matrix[0].size();
         int start=0,end=rowSize*colSize-1;
         while(start<=end){
             int mid=start+(end-start)/2;
-            int rowIndex=mid/colSize;
-            int colIndex=mid%colSize;
+            int  rowIndex=mid/colSize;
+            int  colIndex=mid%colSize;
 
             if(matrix[rowIndex][colIndex]==target){
                 return true;
