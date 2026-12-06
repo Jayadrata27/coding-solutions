@@ -4,7 +4,7 @@
 
 ## Problem
 
-Given a square matrix of size  **n x n**, return the transpose matrix of the given matrix.
+Given a square matrix  **mat[][]**, return the transpose matrix of the given matrix.
 
 The transpose of a matrix is obtained by converting all the rows to columns and all the columns to rows.
 
@@ -29,16 +29,17 @@ Explanation: The first column contains the first elements of both rows, [1, 1], 
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-27T05:58:47.322Z  
+**Submitted:** 2026-12-06T13:50:20.009Z  
 
 ```cpp
 class Solution {
   public:
-    vector<vector<int>> transpose(vector<vector<int>>& mat) {
+    vector<vector<int>> transpose(vector<vector<int>> &mat) {
         // code here
-        int row=mat.size(),col=mat[0].size();
-        for(int i=0;i<row-1;i++){
-            for(int j=i+1;j<col;j++){
+        int rowSize=mat.size();
+        int colSize=mat[0].size();
+        for(int i=0;i<rowSize-1;i++){
+            for(int j=i+1;j<colSize;j++){
                 swap(mat[i][j],mat[j][i]);
             }
         }
