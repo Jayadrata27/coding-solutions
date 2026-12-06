@@ -54,30 +54,30 @@ The maximum difference occurs with i = 0 and j = 3, nums[j] - nums[i] = 10 - 1 =
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 12.4 MB (beats 5.12%)  
-**Submitted:** 2026-11-23T15:11:46.698Z  
+**Runtime:** 1 ms (beats 36.75%)  
+**Memory:** 12.4 MB (beats 5.00%)  
+**Submitted:** 2026-12-06T07:33:23.862Z  
 
 ```cpp
 class Solution {
 public:
     int maximumDifference(vector<int>& nums) {
         int n=nums.size();
-        vector<int>suffixMax(n,0);
-        suffixMax[n-1]=nums[n-1];
-        for(int i=n-2;i>=0;i--){
+         vector<int>suffixMax(n,0);
+         suffixMax[n-1]=nums[n-1];
+         for(int i=n-2;i>=0;i--){
             suffixMax[i]=max(nums[i],suffixMax[i+1]);
-        }
+         }
+         int ans=-1;
+         for(int i=0;i<n-1;i++){
+            if(suffixMax[i+1]>nums[i]){
+               ans=max(ans,suffixMax[i+1]-nums[i]);
+            }
+         }
+         return ans;
 
-        int ans=-1;
-        for(int i=0;i<n-1;i++){
-           if(suffixMax[i+1]>nums[i]){
-              ans=max(ans,suffixMax[i+1]-nums[i]);
-           }
-        }
-        return ans;
     }
-}; 
+};
 ```
 
 ---
