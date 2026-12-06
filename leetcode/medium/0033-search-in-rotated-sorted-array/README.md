@@ -54,30 +54,34 @@ Output: -1
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 15.2 MB (beats 55.07%)  
-**Submitted:** 2026-11-23T06:55:58.118Z  
+**Memory:** 15.1 MB (beats 79.86%)  
+**Submitted:** 2026-12-06T13:46:00.684Z  
 
 ```cpp
 class Solution {
 public:
     int search(vector<int>& nums, int target) {
-        int n = nums.size();
-        int start = 0, end = n - 1;
-        while (start <= end) {
-            int mid = start + (end - start) / 2;
-            if (nums[mid] == target) {
+        int n=nums.size();
+        int start=0,end=n-1;
+        while(start<=end){
+            int mid=start+(end-start)/2;
+            if(nums[mid]==target){
                 return mid;
-            } else if (nums[0] <= nums[mid]) {
-                if (nums[0] <= target && target < nums[mid]) {
-                    end = mid - 1;
-                } else {
-                    start = mid + 1;
+            }
+            if(nums[mid]>=nums[0]){
+                if(nums[0]<=target && target<nums[mid]){
+                    end=mid-1;
                 }
-            } else {
-                if (nums[mid] < target && target <= nums[end]) {
-                    start = mid + 1;
-                } else {
-                    end = mid - 1;
+                else{
+                    start=mid+1;
+                }
+            }
+            else{
+                if(nums[mid]<target && target<=nums[n-1]){
+                    start=mid+1;
+                }
+                else{
+                    end=mid-1;
                 }
             }
         }
