@@ -32,7 +32,7 @@ Explanation: The element to be searched is 6 and it is not present, so we return
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-10-08T11:52:22.735Z  
+**Submitted:** 2026-12-07T07:06:11.237Z  
 
 ```cpp
 class Solution {
