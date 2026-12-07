@@ -24,7 +24,7 @@ Output: [[2, 4], [1, 3]]
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-28T15:10:31.836Z  
+**Submitted:** 2026-12-07T07:21:43.480Z  
 
 ```cpp
 class Solution {
