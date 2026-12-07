@@ -50,25 +50,25 @@ Explanation: The unique elements are [1,2,3,4,5], and the sum is 15.
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 10.5 MB (beats 88.04%)  
-**Submitted:** 2026-11-25T17:53:14.881Z  
+**Memory:** 10.5 MB (beats 69.58%)  
+**Submitted:** 2026-12-07T07:51:00.418Z  
 
 ```cpp
 class Solution {
 public:
     int sumOfUnique(vector<int>& nums) {
         int n=nums.size();
-        vector<int>freq(101,0);
+        vector<int>count(101,0);
         for(int i=0;i<n;i++){
-            freq[nums[i]]++;
+            count[nums[i]]++;
         }
-        int sum=0;
-        for(int i=0;i<101;i++){
-            if(freq[i]==1){
-                sum+=i;
-            }
+        int ans=0;
+        for(int i=1;i<=100;i++){
+           if(count[i]==1){
+              ans=ans+i;  
+           }
         }
-        return sum;
+        return ans;
     }
 };
 ```
