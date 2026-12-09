@@ -5,17 +5,17 @@ class Solution {
         int n=arr.size();
         int largest=arr[0];
         for(int i=1;i<n;i++){
-            if(largest<arr[i]){
+            if(arr[i]>largest){
                 largest=arr[i];
             }
         }
         int secondLargest=-1;
-        for(int j=0;j<n;j++){
-            if(arr[j]==largest){
+        for(int i=0;i<n;i++){
+            if(arr[i]==largest){
                 continue;
             }
-            else if(arr[j]>secondLargest){
-                secondLargest=arr[j];
+            else if(arr[i]>secondLargest){
+                secondLargest=arr[i];
             }
         }
         return secondLargest;
