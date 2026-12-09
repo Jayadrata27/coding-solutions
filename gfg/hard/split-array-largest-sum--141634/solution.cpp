@@ -15,7 +15,7 @@ class Solution {
       // code here
       int n = arr.size();
       
-      int start = 0, end = 0, ans;
+      int start = 0, end = 0, ans=INT_MAX;
       for (int i = 0; i < n; i++) {
         start = max(start, arr[i]);
         end += arr[i];
