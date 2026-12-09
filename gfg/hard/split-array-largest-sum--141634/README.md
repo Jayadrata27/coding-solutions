@@ -26,7 +26,7 @@ Explanation: Splitting the array as [1, 1] and [2] is optimal. This results in a
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T14:43:43.985Z  
+**Submitted:** 2026-12-09T14:44:12.196Z  
 
 ```cpp
 class Solution {
@@ -46,7 +46,7 @@ class Solution {
       // code here
       int n = arr.size();
       
-      int start = 0, end = 0, ans;
+      int start = 0, end = 0, ans=INT_MAX;
       for (int i = 0; i < n; i++) {
         start = max(start, arr[i]);
         end += arr[i];
