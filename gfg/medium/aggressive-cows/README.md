@@ -27,28 +27,30 @@ Explanation: The first cow can be placed at arr[0], the second at arr[1], and th
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-30T14:27:00.782Z  
+**Submitted:** 2026-12-09T13:15:14.753Z  
 
 ```cpp
 class Solution {
   public:
+  bool isCowAllocationPossible(int minDist,vector<int> &arr, int k){
+       int n=arr.size();
+       int count=1,Cowposition=arr[0];
+       for(int i=1;i<n;i++){
+           if(arr[i]-Cowposition>=minDist){
+               count++;
+               Cowposition=arr[i];
+           }
+       }
+       return count>=k;
+  };
     int aggressiveCows(vector<int> &arr, int k) {
         // code here
         int n=arr.size();
         sort(arr.begin(),arr.end());
-        int start=1,end=arr[n-1]-arr[0];
-        int ans=INT_MAX;
+        int start=1,end=arr[n-1]-arr[0],ans;
         while(start<=end){
             int mid=start+(end-start)/2;
-            
-            int stallPosition=arr[0],count=1;
-            for(int i=1;i<n;i++){
-                if(arr[i]-stallPosition>=mid){
-                    count++;
-                    stallPosition=arr[i];
-                }
-            }
-            if(count>=k){
+            if(isCowAllocationPossible(mid,arr,k)){
                 ans=mid;
                 start=mid+1;
             }
