@@ -27,7 +27,7 @@ Explanation: The first cow can be placed at arr[0], the second at arr[1], and th
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T13:15:14.753Z  
+**Submitted:** 2026-12-09T13:23:24.940Z  
 
 ```cpp
 class Solution {
@@ -47,7 +47,7 @@ class Solution {
         // code here
         int n=arr.size();
         sort(arr.begin(),arr.end());
-        int start=1,end=arr[n-1]-arr[0],ans;
+        int start=1,end=arr[n-1]-arr[0],ans=INT_MIN;
         while(start<=end){
             int mid=start+(end-start)/2;
             if(isCowAllocationPossible(mid,arr,k)){
