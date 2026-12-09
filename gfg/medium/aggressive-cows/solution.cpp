@@ -15,7 +15,7 @@ class Solution {
         // code here
         int n=arr.size();
         sort(arr.begin(),arr.end());
-        int start=1,end=arr[n-1]-arr[0],ans;
+        int start=1,end=arr[n-1]-arr[0],ans=INT_MIN;
         while(start<=end){
             int mid=start+(end-start)/2;
             if(isCowAllocationPossible(mid,arr,k)){
