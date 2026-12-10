@@ -33,7 +33,7 @@ Explanation: The largest element of the array is 10 and the second largest eleme
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T17:57:09.792Z  
+**Submitted:** 2026-12-10T13:39:23.850Z  
 
 ```cpp
 class Solution {
@@ -49,7 +49,7 @@ class Solution {
         }
         int secondLargest=-1;
         for(int i=0;i<n;i++){
-            if(arr[i]==largest){
+            if(largest==arr[i]){
                 continue;
             }
             else if(arr[i]>secondLargest){
