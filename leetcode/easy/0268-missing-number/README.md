@@ -8,6 +8,8 @@ Given an array `nums` containing `n` distinct numbers in the range `[0, n]`, ret
 
  
 
+Original
+C++
  **Example 1:** 
 
  **Input:**  nums = [3,0,1]
@@ -62,26 +64,24 @@ Given an array `nums` containing `n` distinct numbers in the range `[0, n]`, ret
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 21.6 MB (beats 98.73%)  
-**Submitted:** 2026-11-02T03:39:31.179Z  
+**Memory:** 21.8 MB (beats 23.51%)  
+**Submitted:** 2026-12-10T14:48:35.477Z  
 
 ```cpp
 class Solution {
 public:
     int missingNumber(vector<int>& nums) {
         int n=nums.size();
-
-        int x=0;
+        int ans1=0;
         for(int i=0;i<n;i++){
-           x=x^nums[i];
+            ans1=ans1^nums[i];
         }
-        int y=0;
-        for(int j=1;j<=n;j++){
-            y=y^j;
+        int ans2=0;
+        for(int i=1;i<=n;i++){
+            ans2=ans2^i;
         }
-
-        return x^y;
-
+        int ans=ans1^ans2;
+        return ans;
     }
 };
 ```
