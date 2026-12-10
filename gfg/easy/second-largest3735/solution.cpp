@@ -11,7 +11,7 @@ class Solution {
         }
         int secondLargest=-1;
         for(int i=0;i<n;i++){
-            if(arr[i]==largest){
+            if(largest==arr[i]){
                 continue;
             }
             else if(arr[i]>secondLargest){
