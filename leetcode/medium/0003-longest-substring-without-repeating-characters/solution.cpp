@@ -2,7 +2,7 @@ class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
         int n=s.size();
-        int freq[256]={0};
+        bool freq[256]={0};
         int start=0,end=0;
         int ans=0;
         while(end<n){
