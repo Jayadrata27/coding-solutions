@@ -4,11 +4,9 @@ class Solution {
         // code here
         int n=arr.size();
         sort(arr.begin(),arr.end());
-        
         int start=0,end=1;
         while(start<n && end<n){
-            
-            if (start == end) {
+            if(start==end){
                 end++;
             }
             if(arr[end]-arr[start]==x){
@@ -18,10 +16,9 @@ class Solution {
                 end++;
             }
             else{
-              start++;  
+                start++;
             }
         }
         return false;
     }
-    
 };
