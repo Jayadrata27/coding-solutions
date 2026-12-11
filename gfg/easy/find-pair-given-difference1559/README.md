@@ -25,7 +25,7 @@ Explanation: There is no pair with absolute difference of 45.
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-20T15:22:40.200Z  
+**Submitted:** 2026-12-11T11:41:29.743Z  
 
 ```cpp
 class Solution {
@@ -34,11 +34,9 @@ class Solution {
         // code here
         int n=arr.size();
         sort(arr.begin(),arr.end());
-        
         int start=0,end=1;
         while(start<n && end<n){
-            
-            if (start == end) {
+            if(start==end){
                 end++;
             }
             if(arr[end]-arr[start]==x){
@@ -48,12 +46,11 @@ class Solution {
                 end++;
             }
             else{
-              start++;  
+                start++;
             }
         }
         return false;
     }
-    
 };
 
 ```
