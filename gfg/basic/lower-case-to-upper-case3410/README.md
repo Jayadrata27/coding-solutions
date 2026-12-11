@@ -25,16 +25,17 @@ Explanation: Each lowercase character in the string is converted to uppercase.
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-04T04:27:47.922Z  
+**Submitted:** 2026-12-11T11:21:49.877Z  
 
 ```cpp
 class Solution {
   public:
     string toUpper(string& s) {
         // code here
-        for(int i=0;i<s.size();i++){
+        int n=s.size();
+        for(int i=0;i<n;i++){
             if(s[i]>='a' && s[i]<='z'){
-                s[i]=(s[i]-'a')+'A';
+                s[i]=s[i]-32;
             }
         }
         return s;
