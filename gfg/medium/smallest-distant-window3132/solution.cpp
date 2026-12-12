@@ -16,7 +16,7 @@ class Solution {
         int start=0,end=0;
         int count[256]={0};
         int currentUnique=0;
-        int ans=s.size();
+        int ans=n;
         while(end<n){
             count[s[end]]++;
             if(count[s[end]]==1){
