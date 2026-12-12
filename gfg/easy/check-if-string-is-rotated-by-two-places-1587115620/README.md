@@ -35,7 +35,7 @@ Explanation: If we rotate "ab" by two place in any direction, we always get "ab"
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-04T09:46:57.043Z  
+**Submitted:** 2026-12-12T15:29:54.728Z  
 
 ```cpp
 class Solution {
@@ -43,6 +43,16 @@ class Solution {
     bool isRotated(string& s1, string& s2) {
         // code here
         int n=s1.size();
+        bool antiClockWise=true;
+        for(int i=0;i<n;i++){
+            if(s2[i]!=s1[(i+2)%n]){
+                antiClockWise=false;
+                break;
+            }
+        }
+        if(antiClockWise){
+           return true;
+        }
         bool clockWise=true;
         for(int i=0;i<n;i++){
             if(s1[i]!=s2[(i+2)%n]){
@@ -50,18 +60,7 @@ class Solution {
                 break;
             }
         }
-        if(clockWise){
-            return true;
-        }
-        
-        bool anticlockWise=true;
-        for(int i=0;i<n;i++){
-            if(s2[i]!=s1[(i+2)%n]){
-                anticlockWise=false;
-                break;
-            }
-        }
-        return anticlockWise;
+        return clockWise;
     }
 };
 
