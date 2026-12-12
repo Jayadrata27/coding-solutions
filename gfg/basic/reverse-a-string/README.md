@@ -29,17 +29,18 @@ Output: "a"
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-04T05:05:42.571Z  
+**Submitted:** 2026-12-12T15:41:48.207Z  
 
 ```cpp
 class Solution {
   public:
     string reverseString(string& s) {
         // code here
-        int start=0,end=s.size()-1;
-        while(start<end){
-            swap(s[start],s[end]);
-            start++,end--;
+        int n=s.size();
+        int left=0,right=n-1;
+        while(left<right){
+            swap(s[left],s[right]);
+            left++,right--;
         }
         return s;
     }
