@@ -25,7 +25,7 @@ Explanation: There is no pair with absolute difference of 45.
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-11T11:41:29.743Z  
+**Submitted:** 2026-12-12T15:35:17.549Z  
 
 ```cpp
 class Solution {
