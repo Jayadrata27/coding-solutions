@@ -39,7 +39,7 @@ Explanation: Total water trapped = 0 + 1 + 0 + 1 + 3 + 4 + 0 = 9 units.
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T15:28:56.137Z  
+**Submitted:** 2026-12-12T15:05:43.547Z  
 
 ```cpp
 class Solution {
