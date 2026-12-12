@@ -37,22 +37,21 @@ Output: "255[.]100[.]50[.]0"
 ## Solution
 
 **Language:** C++  
-**Runtime:** 2 ms (beats 33.09%)  
-**Memory:** 7.8 MB (beats 32.27%)  
-**Submitted:** 2026-12-04T04:56:53.376Z  
+**Runtime:** 2 ms (beats 26.38%)  
+**Memory:** 7.6 MB (beats 54.96%)  
+**Submitted:** 2026-12-12T19:44:38.507Z  
 
 ```cpp
 class Solution {
 public:
     string defangIPaddr(string address) {
-        int n = address.size();
         string ans;
-        for (int i = 0; i < n; i++) {
-            if (address[i] == '.') {
-                ans += "[.]";
+        for(int i=0;i<address.size();i++){
+            if(address[i]=='.'){
+               ans+="[.]";
             }
             else{
-               ans.push_back(address[i]);
+                ans.push_back(address[i]);
             }
         }
         return ans;
