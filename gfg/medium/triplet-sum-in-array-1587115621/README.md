@@ -34,30 +34,28 @@ Explanation: No triplet in the array sums to 24.
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-29T15:47:25.005Z  
+**Submitted:** 2026-12-12T19:55:46.322Z  
 
 ```cpp
 class Solution {
   public:
     bool hasTripletSum(vector<int> &arr, int target) {
-        // Code Here
-        int n=arr.size();
-        sort(arr.begin(),arr.end());
-        for(int i=0;i<n-2;i++){
-            int start=i+1,end=n-1,newTarget=target-arr[i];
-            while(start<end){
-                if(arr[start]+arr[end]==newTarget){
-                    return true;
-                }
-                else if(arr[start]+arr[end]<newTarget){
-                    start++;
-                }
-                else{
-                    end--;
-                }
-            }
+      // Code Here
+      int n = arr.size();
+      sort(arr.begin(), arr.end());
+      for (int i = 0; i < n - 2; i++) {
+        int start = i + 1, end = n - 1, newTarget = target - arr[i];
+        while (start < end) {
+          if (arr[start] + arr[end] == newTarget) {
+            return true;
+          } else if (arr[start] + arr[end] < newTarget) {
+            start++;
+          } else {
+            end--;
+          }
         }
-        return false;
+      }
+      return false;
     }
 };
 ```
