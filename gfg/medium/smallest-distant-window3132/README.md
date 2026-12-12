@@ -32,7 +32,7 @@ Explanation: There are multiple substring with smallest length that contains all
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-12T14:18:02.017Z  
+**Submitted:** 2026-12-12T14:18:56.373Z  
 
 ```cpp
 class Solution {
@@ -53,7 +53,7 @@ class Solution {
         int start=0,end=0;
         int count[256]={0};
         int currentUnique=0;
-        int ans=s.size();
+        int ans=n;
         while(end<n){
             count[s[end]]++;
             if(count[s[end]]==1){
