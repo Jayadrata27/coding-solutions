@@ -4,7 +4,9 @@
 
 ## Problem
 
-You are given an array  **arr[]**  of size  **n - 1**  that contains distinct integers in the range from 1 to n (inclusive). This array represents a permutation of the integers from 1 to n with one element missing. Your task is to identify and return the missing element.
+Given an array  **arr[]** of size n - 1 containing distinct integers in the range [1, n]. The array represents a permutation of the integers from 1 to n with exactly one element missing.
+
+Find and return the missing element.
 
  **Examples:** 
 
@@ -33,23 +35,21 @@ Explanation: Only 1 is present so the missing element is 2.
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-02T03:40:34.311Z  
+**Submitted:** 2026-12-12T19:30:36.436Z  
 
 ```cpp
 class Solution {
   public:
     int missingNum(vector<int>& arr) {
         // code here
-        int n=arr.size();
-        int x=0;
-        for(int i=0;i<n;i++){
-            x=x^arr[i];
+        long long int n=arr.size()+1;
+        long long int sum=0;
+        sum+=n*(n+1)/2;
+        long long int totalSum=0;
+        for(int i=0;i<arr.size();i++){
+            totalSum+=arr[i];
         }
-        int y=0;
-        for(int j=1;j<=n+1;j++){
-            y=y^j;
-        }
-        return x^y;
+        return sum-totalSum;
     }
 };
 ```
