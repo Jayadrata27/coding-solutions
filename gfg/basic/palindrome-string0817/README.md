@@ -25,22 +25,22 @@ Explanation: "abc" does not read the same forwards and backwards, so it is not a
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-04T04:34:06.936Z  
+**Submitted:** 2026-12-12T19:26:22.494Z  
 
 ```cpp
 class Solution {
   public:
-    bool isPalindrome(string &s) {
-      // code here
-      int n = s.size();
-      int start = 0, end = n - 1;
-      while (start < end) {
-        if (s[start] != s[end]) {
-          return false;
+    bool isPalindrome(string& s) {
+        // code here
+        int n=s.size();
+        int left=0,right=n-1;
+        while(left<right){
+            if(s[left]!=s[right]){
+                return false;
+            }
+            left++,right--;
         }
-        start++, end--;
-      }
-      return true;
+        return true;
     }
 };
 ```
