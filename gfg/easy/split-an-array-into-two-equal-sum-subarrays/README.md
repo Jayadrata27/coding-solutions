@@ -25,7 +25,7 @@ Explanation: We cannot divide the array into two subarrays with equal sum.
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-01T13:44:54.685Z  
+**Submitted:** 2026-12-12T15:40:01.060Z  
 
 ```cpp
 class Solution {
@@ -33,18 +33,18 @@ class Solution {
     bool canSplit(vector<int>& arr) {
         // code here
         int n=arr.size();
-        int sum=0;
+        int totalSum=0;
         for(int i=0;i<n;i++){
-            sum+=arr[i];
+             totalSum+=arr[i];
         }
-        if(sum%2){
+        int target=totalSum/2;
+        if(totalSum%2==1){
             return false;
         }
-        int target=sum/2;
-        int prefixSum=0;
-        for(int i=0;i<n;i++){
-            prefixSum+=arr[i];
-            if(prefixSum==target){
+        int sum=0;
+        for(int i=0;i<n-1;i++){
+            sum+=arr[i];
+            if(sum==target){
                 return true;
             }
         }
