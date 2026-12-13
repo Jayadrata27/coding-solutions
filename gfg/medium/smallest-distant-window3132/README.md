@@ -32,17 +32,17 @@ Explanation: There are multiple substring with smallest length that contains all
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-12T14:18:56.373Z  
+**Submitted:** 2026-12-13T05:25:12.951Z  
 
 ```cpp
 class Solution {
   public:
     int findSubString(string& s) {
         // code here
-        // find the total unique char
+        // cal the unique char
         int n=s.size();
-        int totalUnique=0;
         int freq[256]={0};
+        int totalUnique=0;
         for(int i=0;i<n;i++){
             if(freq[s[i]]==0){
                 freq[s[i]]=1;
@@ -51,13 +51,13 @@ class Solution {
         }
         // main code
         int start=0,end=0;
-        int count[256]={0};
         int currentUnique=0;
-        int ans=n;
+        int count[256]={0};
+        int ans=s.size();
         while(end<n){
             count[s[end]]++;
             if(count[s[end]]==1){
-               currentUnique++;
+                currentUnique++;
             }
             while(totalUnique==currentUnique){
                 ans=min(ans,end-start+1);
@@ -70,6 +70,7 @@ class Solution {
             end++;
         }
         return ans;
+        
     }
 };
 ```
