@@ -42,9 +42,9 @@ The character `'l'` at index 0 is the first character that does not occur at any
 ## Solution
 
 **Language:** C++  
-**Runtime:** 4 ms (beats 75.49%)  
-**Memory:** 14.6 MB (beats 71.68%)  
-**Submitted:** 2026-12-04T05:28:24.187Z  
+**Runtime:** 1 ms (beats 98.67%)  
+**Memory:** 14.5 MB (beats 68.14%)  
+**Submitted:** 2026-12-13T21:38:10.632Z  
 
 ```cpp
 class Solution {
