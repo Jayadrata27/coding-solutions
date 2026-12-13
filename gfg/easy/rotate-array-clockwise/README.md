@@ -27,7 +27,7 @@ Explanation: Rotating the array [1, 2, 3, 4, 5] four times clockwise gives the a
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-02T19:32:35.985Z  
+**Submitted:** 2026-12-13T21:57:45.518Z  
 
 ```cpp
 class Solution {
@@ -35,33 +35,12 @@ class Solution {
     void rotateclockwise(vector<int>& arr, int k) {
         // code here
         int n=arr.size();
-        
-        k=k%n;
-        
-        int i=0,j=n-1;
-        while(i<=j){
-            int temp=arr[i];
-            arr[i]=arr[j];
-            arr[j]=temp;
-            i++;
-            j--;
+        vector<int>count(n);
+        for(int i=0;i<n;i++){
+            count[(i+k)%n]=arr[i];
         }
-        i=0,j=k-1;
-         while(i<=j){
-            int temp=arr[i];
-            arr[i]=arr[j];
-            arr[j]=temp;
-            i++;
-            j--;
-        }
-        
-        i=k,j=n-1;
-        while(i<=j){
-            int temp=arr[i];
-            arr[i]=arr[j];
-            arr[j]=temp;
-            i++;
-            j--;
+        for(int i=0;i<n;i++){
+            arr[i]=count[i];
         }
     }
 };
