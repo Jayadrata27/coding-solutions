@@ -53,21 +53,23 @@ Explanation: The row indexed 1 has the maximum count of ones (2). So the answer 
 ## Solution
 
 **Language:** C++  
-**Runtime:** 2 ms (beats 79.94%)  
-**Memory:** 64.8 MB (beats 5.74%)  
-**Submitted:** 2026-12-05T13:27:32.179Z  
+**Runtime:** 7 ms (beats 25.50%)  
+**Memory:** 64.6 MB (beats 36.91%)  
+**Submitted:** 2026-12-13T21:20:06.004Z  
 
 ```cpp
 class Solution {
 public:
     vector<int> rowAndMaximumOnes(vector<vector<int>>& mat) {
-        int rowSize=mat.size(),colSize=mat[0].size();
+
+        int rowSize=mat.size();
+        int colSize=mat[0].size();
         int maxOnes=0,rowIndex=0;
         for(int i=0;i<rowSize;i++){
             int count=0;
             for(int j=0;j<colSize;j++){
                 if(mat[i][j]==1){
-                    count++;
+                   count++;
                 }
             }
             if(count>maxOnes){
