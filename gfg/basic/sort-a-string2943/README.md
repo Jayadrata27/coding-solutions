@@ -26,7 +26,7 @@ Explanation: characters are in ascending order in "xyz".
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-04T05:40:23.800Z  
+**Submitted:** 2026-12-13T20:52:51.075Z  
 
 ```cpp
 class Solution {
@@ -35,15 +35,15 @@ class Solution {
         // code here
         int n=s.size();
         int count[26]={0};
-        string ans;
         for(int i=0;i<n;i++){
             count[s[i]-'a']++;
         }
-        // sort the string
+        string ans;
         for(int i=0;i<26;i++){
-            char c='a'+i;
+            char ch='a'+i;
             while(count[i]){
-                ans.push_back(c);
+                // ans.push_back(ch);
+                ans+=ch;
                 count[i]--;
             }
         }
