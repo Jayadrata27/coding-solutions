@@ -4,7 +4,7 @@
 
 ## Problem
 
-Given two non-negative integers, `num1` and `num2` represented as string, return  *the sum of*  `num1`  *and*  `num2`  *as a string*.
+Given two non-negative integers, `num1` and `num2` represented as string, return *the sum of* `num1` *and* `num2` *as a string*.
 
 You must solve the problem without using any built-in library for handling large integers (such as `BigInteger`). You must also not convert the inputs to integers directly.
 
@@ -40,36 +40,36 @@ Output: "0"
 
  **Constraints:** 
 
-- 1 <= num1.length, num2.length <= 104
-- num1 and num2 consist of only digits.
-- num1 and num2 don't have any leading zeros except for the zero itself.
+- `1 <= num1.length, num2.length <= 104`
+- `num1` and `num2` consist of only digits.
+- `num1` and `num2` don't have any leading zeros except for the zero itself.
 
 ## Solution
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 9.1 MB (beats 65.71%)  
-**Submitted:** 2026-12-05T04:14:28.479Z  
+**Memory:** 9.2 MB (beats 43.78%)  
+**Submitted:** 2026-12-15T16:05:17.389Z  
 
 ```cpp
 class Solution {
 public:
     string addStrings(string num1, string num2) {
-        int FirstEnd=num1.size()-1,SecondEnd=num2.size()-1;
+        int firstEnd=num1.size()-1,lastEnd=num2.size()-1;
         string ans;
         int carry=0;
-        while(FirstEnd>=0 || SecondEnd>=0 || carry!=0){
+        while(firstEnd>=0 || lastEnd>=0 || carry!=0){
             int sum=carry;
-            if(FirstEnd>=0){
-                sum+=num1[FirstEnd]-'0';
-                FirstEnd--;
+            if(firstEnd>=0){
+               sum+=num1[firstEnd]-'0';
+               firstEnd--;
             }
-            if(SecondEnd>=0){
-                sum+=num2[SecondEnd]-'0';
-                SecondEnd--;
+            if(lastEnd>=0){
+                sum+=num2[lastEnd]-'0';
+                lastEnd--;
             }
             ans.push_back(sum%10+'0');
-            carry=sum/10;
+            carry=sum/10;  
         }
         reverse(ans.begin(),ans.end());
         return ans;
