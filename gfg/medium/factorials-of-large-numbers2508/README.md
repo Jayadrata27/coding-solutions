@@ -4,7 +4,7 @@
 
 ## Problem
 
-Given an integer  **n,**  find its factorial. Return a list of integers denoting the digits that make up the factorial of n.
+Given an integer **n,** find its factorial. Return a list of integers denoting the digits that make up the factorial of n.
 
  **Examples:** 
 
@@ -13,16 +13,12 @@ Input: n = 5
 Output: [1, 2, 0]
 Explanation: 5! = 1 *2* 3 *4* 5 = 120
 
-```
-
-```
+``` ```
 Input: n = 10
 Output: [3, 6, 2, 8, 8, 0, 0]
 Explanation: 10! = 1 *2* 3 *4* 5 *6* 7 *8* 9*10 = 3628800
 
-```
-
-```
+``` ```
 Input: n = 1
 Output: [1]
 Explanation: 1! = 1 
@@ -31,34 +27,31 @@ Explanation: 1! = 1
 ## Solution
 
 **Language:** C++  
-**Runtime:** N/A  
+**Runtime:** 0.04 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-07T16:34:45.987Z  
+**Submitted:** 2026-12-15T16:27:18.622Z  
 
 ```cpp
 class Solution {
   public:
     vector<int> factorial(int n) {
         // code here
-       vector<int>ans(1,1);
-       while(n>1){
-           int carry=0;
-           
-           for(int i=0;i<ans.size();i++){
-               int sum=n*ans[i]+carry;
-               ans[i]=sum%10;
-               carry=sum/10;
-           }
-           
-           while(carry){
-               ans.push_back(carry%10);
-               carry/=10;
-           }
-           n--;
-       }
-       reverse(ans.begin(),ans.end());
-       
-       return ans;
+        vector<int>ans(1,1);
+        while(n>1){
+            int carry=0;
+            for(int i=0;i<ans.size();i++){
+                int sum=n*ans[i]+carry;
+                ans[i]=sum%10;
+                carry=sum/10;
+            }
+            while(carry){
+                ans.push_back(carry%10);
+                carry/=10;
+            }
+            n--;
+        }
+        reverse(ans.begin(),ans.end());
+        return ans;
     }
 };
 ```
