@@ -38,9 +38,9 @@ Output: 9
 ## Solution
 
 **Language:** C++  
-**Runtime:** 1 ms (beats 34.12%)  
-**Memory:** 25.8 MB (beats 98.12%)  
-**Submitted:** 2026-11-25T12:53:37.434Z  
+**Runtime:** 1 ms (beats 42.11%)  
+**Memory:** 26 MB (beats 72.58%)  
+**Submitted:** 2026-12-15T06:51:07.390Z  
 
 ```cpp
 class Solution {
@@ -52,22 +52,22 @@ public:
         int totalWater=0;
         while(left<right){
             if(height[left]<height[right]){
-                if(leftMax>height[left]){
-                    totalWater+=leftMax-height[left];
-                }
-                else{
-                   leftMax=height[left];
-                }
-                left++;
+              if(leftMax>height[left]){
+                 totalWater+=leftMax-height[left];
+              }
+              else{
+                leftMax=height[left];
+              }
+              left++;
             }
             else{
-                if(rightMax>height[right]){
-                    totalWater+=rightMax-height[right];
-                }
-                else{
-                    rightMax=height[right];
-                }
-                right--;
+              if(rightMax>height[right]){
+                totalWater+=rightMax-height[right];
+              }
+              else{
+                rightMax=height[right];
+              }
+              right--;
             }
         }
         return totalWater;
