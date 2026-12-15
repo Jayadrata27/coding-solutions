@@ -3,10 +3,12 @@ class Solution {
     int kthMissing(vector<int> &arr, int k) {
         // code here
         int n=arr.size();
-        int start=0,end=n-1,ans=n;
+        int start=0,end=n-1;
+        int ans=n;
         while(start<=end){
             int mid=start+(end-start)/2;
-            if(arr[mid]-(mid+1)<k){
+            int missingNumber=arr[mid]-(mid+1);
+            if(missingNumber<k){
                 start=mid+1;
             }
             else{
@@ -15,6 +17,5 @@ class Solution {
             }
         }
         return ans+k;
-        
     }
 };
