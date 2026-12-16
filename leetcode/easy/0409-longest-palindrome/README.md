@@ -40,9 +40,9 @@ Explanation: The longest palindrome that can be built is "a", whose length is 1.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms (beats 100.00%)  
+**Runtime:** 1 ms (beats 38.39%)  
 **Memory:** 9.2 MB (beats 70.26%)  
-**Submitted:** 2026-12-16T18:00:45.919Z  
+**Submitted:** 2026-12-16T18:03:59.401Z  
 
 ```cpp
 class Solution {
@@ -54,17 +54,20 @@ public:
             freq[s[i]]++;
         }
         int length=0;
-        bool odd=0;
+        bool odd=false;
         for(int i=0;i<256;i++){
-           if(freq[i]%2 && freq[i]!=0){
+           if(freq[i]%2==1){
                length+=freq[i]-1;
-               odd=1;
+               odd=true;
            }
            else{
              length+=freq[i];
            }
         }
-        return length+odd;
+        if(odd){
+            length++;
+        }
+        return length;
     }
 };
 ```
