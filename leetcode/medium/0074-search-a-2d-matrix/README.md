@@ -9,7 +9,7 @@ You are given an `m x n` integer matrix `matrix` with the following two properti
 - Each row is sorted in non-decreasing order.
 - The first integer of each row is greater than the last integer of the previous row.
 
-Given an integer `target`, return `true`  *if*  `target`  *is in*  `matrix`  *or*  `false`  *otherwise*.
+Given an integer `target`, return `true` *if* `target` *is in* `matrix` *or* `false` *otherwise*.
 
 You must write a solution in `O(log(m * n))` time complexity.
 
@@ -37,29 +37,29 @@ Output: false
 
  **Constraints:** 
 
-- m == matrix.length
-- n == matrix[i].length
-- 1 <= m, n <= 100
-- -104 <= matrix[i][j], target <= 104
+- `m == matrix.length`
+- `n == matrix[i].length`
+- `1 <= m, n <= 100`
+- `-104 <= matrix[i][j], target <= 104`
 
 ## Solution
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 13.2 MB (beats 84.36%)  
-**Submitted:** 2026-12-06T08:12:26.563Z  
+**Memory:** 13.2 MB (beats 81.61%)  
+**Submitted:** 2026-12-17T18:21:25.454Z  
 
 ```cpp
 class Solution {
 public:
     bool searchMatrix(vector<vector<int>>& matrix, int target) {
-        int rowSize=matrix.size(), colSize=matrix[0].size();
+        int rowSize=matrix.size();
+        int colSize=matrix[0].size();
         int start=0,end=rowSize*colSize-1;
         while(start<=end){
             int mid=start+(end-start)/2;
-            int  rowIndex=mid/colSize;
-            int  colIndex=mid%colSize;
-
+            int rowIndex=mid/colSize;
+            int colIndex=mid%colSize;
             if(matrix[rowIndex][colIndex]==target){
                 return true;
             }
