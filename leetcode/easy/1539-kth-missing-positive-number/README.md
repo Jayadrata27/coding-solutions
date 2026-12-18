@@ -4,9 +4,9 @@
 
 ## Problem
 
-Given an array `arr` of positive integers sorted in a  **strictly increasing order**, and an integer `k`.
+Given an array `arr` of positive integers sorted in a **strictly increasing order**, and an integer `k`.
 
-Return  *the*  `kth`  ***positive**  integer that is  **missing**  from this array.*
+Return *the* `kth` ***positive** integer that is **missing** from this array.*
 
  
 
@@ -34,10 +34,10 @@ Explanation: The missing positive integers are [5,6,7,...]. The 2nd missing posi
 
  **Constraints:** 
 
-- 1 <= arr.length <= 1000
-- 1 <= arr[i] <= 1000
-- 1 <= k <= 1000
-- arr[i] < arr[j] for 1 <= i < j <= arr.length
+- `1 <= arr.length <= 1000`
+- `1 <= arr[i] <= 1000`
+- `1 <= k <= 1000`
+- `arr[i] < arr[j]` for `1 <= i < j <= arr.length`
 
  
 
@@ -49,25 +49,25 @@ Could you solve this problem in less than O(n) complexity?
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 13.3 MB (beats 40.83%)  
-**Submitted:** 2026-12-10T15:38:48.465Z  
+**Memory:** 13 MB (beats 92.10%)  
+**Submitted:** 2026-12-18T18:20:28.244Z  
 
 ```cpp
 class Solution {
 public:
     int findKthPositive(vector<int>& arr, int k) {
         int n=arr.size();
-        int start=0,end=n-1;
         int ans=n;
+        int start=0,end=n-1;
         while(start<=end){
             int mid=start+(end-start)/2;
-            int totalMissing=arr[mid]-(mid+1);
-            if(totalMissing>=k){
-                ans=mid;
-                end=mid-1;
+            int missingNumber=arr[mid]-(mid+1);
+            if(missingNumber<k){
+                start=mid+1;
             }
             else{
-                start=mid+1;
+                ans=mid;
+                end=mid-1;
             }
         }
         return ans+k;
