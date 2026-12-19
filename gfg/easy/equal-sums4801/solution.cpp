@@ -16,6 +16,9 @@ class Solution {
             if(abs(rightSum-leftSum)>ans[0]){
                 continue;
             }
+            if(abs(leftSum-rightSum)>ans[0]){
+                continue;
+            }
             if(rightSum>leftSum){
                 ans[0]=rightSum-leftSum;
                 ans[1]=i+2;
