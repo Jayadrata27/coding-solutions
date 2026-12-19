@@ -36,9 +36,9 @@ x is inserted at position 2 and included in the second subarray.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0.04 s  
+**Runtime:** 0.06 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-19T18:36:16.997Z  
+**Submitted:** 2026-12-19T18:37:03.874Z  
 
 ```cpp
 class Solution {
@@ -57,6 +57,9 @@ class Solution {
             leftSum+=arr[i];
             rightSum=totalSum-leftSum;
             if(abs(rightSum-leftSum)>ans[0]){
+                continue;
+            }
+            if(abs(leftSum-rightSum)>ans[0]){
                 continue;
             }
             if(rightSum>leftSum){
