@@ -4,7 +4,7 @@
 
 ## Problem
 
-Given an array  **arr[]**  of positive integers. Find the smallest non-negative integer  **x** that can be inserted between any two elements of the array such that the sum of the elements in the subarray before x is equal to the sum of the elements in the subarray after x, with x being included in either of the two subarrays.
+Given an array **arr[]** of positive integers. Find the smallest non-negative integer **x** that can be inserted between any two elements of the array such that the sum of the elements in the subarray before x is equal to the sum of the elements in the subarray after x, with x being included in either of the two subarrays.
 
 Return a list containing three integers:
 
@@ -23,9 +23,7 @@ Explanation: The smallest possible integer x = 4 can be inserted between 5 and 7
 First subarray: [3, 2, 1, 5, 4] with sum = 15.
 Second subarray: [7, 8] with sum = 15.
 x is inserted at position 5 and included in the first subarray.
-```
-
-```
+``` ```
 Input: arr[] = [9, 5, 1, 2, 0]
 Output: [1, 2, 2]
 Explanation: The smallest possible integer x = 1 can be inserted between 9 and 5, making the subarrays:
@@ -38,45 +36,41 @@ x is inserted at position 2 and included in the second subarray.
 ## Solution
 
 **Language:** C++  
-**Runtime:** N/A  
+**Runtime:** 0.04 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T18:13:40.655Z  
+**Submitted:** 2026-12-19T18:36:16.997Z  
 
 ```cpp
 class Solution {
   public:
-    vector<int> equalSum(vector<int> &arr) {
-      // code here
-      int n = arr.size();
-      // calculate the sum
-      int totalSum = 0;
-      for (int i = 0; i < n; i++) {
-        totalSum += arr[i];
-      }
-      
-      vector<int> ans(3);
-      int leftSum = 0, rightSum;
-      ans[0]=INT_MAX;
-      for (int i = 0; i < n - 1; i++) {
-        leftSum += arr[i];
-        rightSum = totalSum - leftSum;
-
-        if (abs(leftSum - rightSum) > ans[0]) {
-          continue;
+    vector<int> equalSum(vector<int>& arr) {
+        // code here
+        int n=arr.size();
+        int totalSum=0;
+        for(int i=0;i<n;i++){
+            totalSum+=arr[i];
         }
-
-        if (rightSum > leftSum) {
-          ans[0] = rightSum - leftSum;
-          ans[1] = i + 2;
-          ans[2] = 1;
+        vector<int>ans(3);
+        ans[0]=INT_MAX;
+        int leftSum=0,rightSum;
+        for(int i=0;i<n-1;i++){
+            leftSum+=arr[i];
+            rightSum=totalSum-leftSum;
+            if(abs(rightSum-leftSum)>ans[0]){
+                continue;
+            }
+            if(rightSum>leftSum){
+                ans[0]=rightSum-leftSum;
+                ans[1]=i+2;
+                ans[2]=1;
+            }
+            else{
+                ans[0]=leftSum-rightSum;
+                ans[1]=i+2;
+                ans[2]=2;
+            }
         }
-        else {
-          ans[0] = leftSum - rightSum;
-          ans[1] = i + 2;
-          ans[2] = 2;
-        }
-      }
-      return ans;
+        return ans;
     }
 };
 ```
