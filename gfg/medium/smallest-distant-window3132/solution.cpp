@@ -2,37 +2,33 @@ class Solution {
   public:
     int findSubString(string& s) {
         // code here
-        // cal the unique char
         int n=s.size();
-        int freq[256]={0};
-        int totalUnique=0;
+        bool freq[256]={0};
+        int totalCount=0;
         for(int i=0;i<n;i++){
             if(freq[s[i]]==0){
                 freq[s[i]]=1;
-                totalUnique++;
+                totalCount++;
             }
         }
-        // main code
-        int start=0,end=0;
-        int currentUnique=0;
+        int start=0,end=0,ans=n;
         int count[256]={0};
-        int ans=s.size();
+        int unique=0;
         while(end<n){
             count[s[end]]++;
             if(count[s[end]]==1){
-                currentUnique++;
+                unique++;
             }
-            while(totalUnique==currentUnique){
+            while(totalCount==unique){
                 ans=min(ans,end-start+1);
                 count[s[start]]--;
                 if(count[s[start]]==0){
-                    currentUnique--;
+                    unique--;
                 }
                 start++;
             }
             end++;
         }
         return ans;
-        
     }
 };
