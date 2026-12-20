@@ -4,7 +4,7 @@ public:
         int n=s.size();
         int start=0,end=0;
         int freq[256]={0};
-        int ans=INT_MIN;
+        int ans=0;
         while(end<n){
             while(freq[s[end]]){
                 freq[s[start]]=0;
