@@ -61,7 +61,7 @@ Explanation: The original array was [11,13,15,17] and it was rotated 4 times.
 **Language:** C++  
 **Runtime:** 0 ms  
 **Memory:** 8.1 MB  
-**Submitted:** 2026-12-20T17:19:04.930Z  
+**Submitted:** 2026-12-20T17:20:01.477Z  
 
 ```cpp
 class Solution {
@@ -69,6 +69,9 @@ public:
     int findMin(vector<int>& nums) {
         int n=nums.size();
         int start=0,end=n-1,ans;
+        if(n<=1){
+            return n;
+        }
         if(nums[0]<nums[n-1]){
             return nums[0];
         }
