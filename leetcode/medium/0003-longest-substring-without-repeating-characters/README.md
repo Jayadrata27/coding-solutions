@@ -4,7 +4,7 @@
 
 ## Problem
 
-Given a string `s`, find the length of the  **longest**   **substring**  without duplicate characters.
+Given a string `s`, find the length of the **longest** **substring** without duplicate characters.
 
  
 
@@ -42,24 +42,24 @@ Notice that the answer must be a substring, "pwke" is a subsequence and not a su
 
  **Constraints:** 
 
-- 0 <= s.length <= 105
-- s consists of English letters, digits, symbols and spaces.
+- `0 <= s.length <= 105`
+- `s` consists of English letters, digits, symbols and spaces.
 
 ## Solution
 
 **Language:** C++  
 **Runtime:** 0 ms  
 **Memory:** 7.7 MB  
-**Submitted:** 2026-12-11T07:12:25.912Z  
+**Submitted:** 2026-12-20T15:52:46.779Z  
 
 ```cpp
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
         int n=s.size();
-        bool freq[256]={0};
         int start=0,end=0;
-        int ans=0;
+        int freq[256]={0};
+        int ans=INT_MIN;
         while(end<n){
             while(freq[s[end]]){
                 freq[s[start]]=0;
@@ -67,7 +67,6 @@ public:
             }
             freq[s[end]]=1;
             end++;
-
             ans=max(ans,end-start);
         }
         return ans;
