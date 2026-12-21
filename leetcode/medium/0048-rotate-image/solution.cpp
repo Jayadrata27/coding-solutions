@@ -7,8 +7,9 @@ public:
                 swap(matrix[i][j],matrix[j][i]);
             }
         }
-        int colStart=0,colEnd=matrix[0].size()-1;
-        while(colStart<=colEnd){
+
+        int colStart=0,colEnd=colSize-1;
+        while(colStart<colEnd){
             for(int i=0;i<rowSize;i++){
                 swap(matrix[i][colStart],matrix[i][colEnd]);
             }
