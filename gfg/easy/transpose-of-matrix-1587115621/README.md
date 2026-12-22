@@ -4,7 +4,7 @@
 
 ## Problem
 
-Given a square matrix  **mat[][]**, return the transpose matrix of the given matrix.
+Given a square matrix **mat[][]**, return the transpose matrix of the given matrix.
 
 The transpose of a matrix is obtained by converting all the rows to columns and all the columns to rows.
 
@@ -15,10 +15,8 @@ Input : mat[][] = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 Output : [[1, 4, 7], [2, 5, 8], [3, 6, 9]]
 Explanation: The first row [1, 2, 3] becomes the first column, the second row [4, 5, 6] becomes the second column, and the third row [7, 8, 9] becomes the third column.
 
-```
-
-```
-Input : mat[][] =  [[1, 2], [1, 2]]
+``` ```
+Input : mat[][] = [[1, 2], [1, 2]]
 Output : [[1, 1], [2, 2]]
 Explanation: The first column contains the first elements of both rows, [1, 1], and the second column contains the second elements, [2, 2].
 
@@ -27,19 +25,18 @@ Explanation: The first column contains the first elements of both rows, [1, 1], 
 ## Solution
 
 **Language:** C++  
-**Runtime:** N/A  
+**Runtime:** 0.07 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-06T13:50:20.009Z  
+**Submitted:** 2026-12-22T13:57:12.983Z  
 
 ```cpp
 class Solution {
   public:
     vector<vector<int>> transpose(vector<vector<int>> &mat) {
         // code here
-        int rowSize=mat.size();
-        int colSize=mat[0].size();
-        for(int i=0;i<rowSize-1;i++){
-            for(int j=i+1;j<colSize;j++){
+        int rowSize=mat.size()-1,colSize=mat[0].size()-1;
+        for(int i=0;i<=rowSize-1;i++){
+            for(int j=i+1;j<=colSize;j++){
                 swap(mat[i][j],mat[j][i]);
             }
         }
