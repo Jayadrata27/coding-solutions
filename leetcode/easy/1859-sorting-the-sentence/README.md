@@ -47,9 +47,9 @@ Explanation: Sort the words in s to their original positions "Me1 Myself2 and3 I
 ## Solution
 
 **Language:** C++  
-**Runtime:** 2 ms (beats 35.92%)  
+**Runtime:** 0 ms (beats 100.00%)  
 **Memory:** 8.3 MB (beats 92.87%)  
-**Submitted:** 2026-12-22T17:07:20.231Z  
+**Submitted:** 2026-12-22T17:17:33.576Z  
 
 ```cpp
 class Solution {
@@ -69,10 +69,9 @@ public:
             }
          }
          string ans;
-         for(int i=1;i<=9;i++){
+         for(int i=0;i<10;i++){
              ans+=position[i];
          }
-         
         return ans.erase(0, 1);
          
 
