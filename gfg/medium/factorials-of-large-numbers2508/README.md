@@ -27,9 +27,9 @@ Explanation: 1! = 1
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0.04 s  
+**Runtime:** 0.05 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-15T16:27:18.622Z  
+**Submitted:** 2026-12-23T15:59:17.058Z  
 
 ```cpp
 class Solution {
@@ -37,18 +37,19 @@ class Solution {
     vector<int> factorial(int n) {
         // code here
         vector<int>ans(1,1);
-        while(n>1){
-            int carry=0;
-            for(int i=0;i<ans.size();i++){
-                int sum=n*ans[i]+carry;
-                ans[i]=sum%10;
-                carry=sum/10;
-            }
-            while(carry){
-                ans.push_back(carry%10);
-                carry/=10;
-            }
-            n--;
+        int sum=0;
+        while(n>0){
+          int carry=0;
+          for(int i=0;i<ans.size();i++){
+              sum=n*ans[i]+carry;
+              ans[i]=sum%10;
+              carry=sum/10;
+          }
+          while(carry){
+              ans.push_back(carry%10);
+              carry/=10;
+          }
+          n--;
         }
         reverse(ans.begin(),ans.end());
         return ans;
