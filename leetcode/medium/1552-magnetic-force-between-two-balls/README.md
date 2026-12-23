@@ -4,11 +4,11 @@
 
 ## Problem
 
-In the universe Earth C-137, Rick discovered a special form of magnetic force between two balls if they are put in his new invented basket. Rick has `n` empty baskets, the `ith` basket is at `position[i]`, Morty has `m` balls and needs to distribute the balls into the baskets such that the  **minimum magnetic force**  between any two balls is  **maximum**.
+In the universe Earth C-137, Rick discovered a special form of magnetic force between two balls if they are put in his new invented basket. Rick has `n` empty baskets, the `ith` basket is at `position[i]`, Morty has `m` balls and needs to distribute the balls into the baskets such that the **minimum magnetic force** between any two balls is **maximum**.
 
 Rick stated that magnetic force between two different balls at positions `x` and `y` is `|x - y|`.
 
-Given the integer array `position` and the integer `m`. Return  *the required force*.
+Given the integer array `position` and the integer `m`. Return *the required force*.
 
  
 
@@ -36,47 +36,48 @@ Explanation: We can use baskets 1 and 1000000000.
 
  **Constraints:** 
 
-- n == position.length
-- 2 <= n <= 105
-- 1 <= position[i] <= 109
-- All integers in position are distinct.
-- 2 <= m <= position.length
+- `n == position.length`
+- `2 <= n <= 105`
+- `1 <= position[i] <= 109`
+- All integers in `position` are **distinct**.
+- `2 <= m <= position.length`
 
 ## Solution
 
 **Language:** C++  
-**Runtime:** 50 ms (beats 48.65%)  
-**Memory:** 61.4 MB (beats 89.77%)  
-**Submitted:** 2026-12-09T15:12:48.884Z  
+**Runtime:** 44 ms (beats 89.92%)  
+**Memory:** 61.6 MB (beats 28.96%)  
+**Submitted:** 2026-12-23T15:50:50.017Z  
 
 ```cpp
 class Solution {
 public:
-   bool isAllocateBall(int minDist,vector<int>& position, int m){
-     int count=1,ballPosition=position[0];
-     for(int i=1;i<position.size();i++){
-         if(position[i]-ballPosition>=minDist){
-            count++;
-            ballPosition=position[i];
-         }
-     }
-     return count>=m;
-   }
+bool isForcePossible(int maxDist,vector<int>& position, int m){
+    int n=position.size();
+    int count=1,pos=position[0];
+    for(int i=1;i<n;i++){
+        if(position[i]-pos>=maxDist){
+              count++;
+              pos=position[i];
+        }
+    }
+    return count>=m;
+}
     int maxDistance(vector<int>& position, int m) {
         int n=position.size();
         sort(position.begin(),position.end());
-        int start=1,end=position[n-1]-position[0],ans=INT_MIN;
+        int start=1,end=position[n-1]-position[0],ans;
         while(start<=end){
-           int mid=start+(end-start)/2;
-           if(isAllocateBall(mid,position,m)){
-              ans=mid;
-              start=mid+1;
-           }
-           else{
-            end=mid-1;
-           }
+            int mid=start+(end-start)/2;
+            if(isForcePossible(mid,position,m)){
+               ans=mid;
+               start=mid+1;
+            }
+            else{
+                end=mid-1;
+            }
         }
-        return ans;
+        return ans;       
     }
 };
 ```
