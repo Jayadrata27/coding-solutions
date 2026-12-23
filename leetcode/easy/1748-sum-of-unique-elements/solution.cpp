@@ -6,12 +6,13 @@ public:
         for(int i=0;i<n;i++){
             count[nums[i]]++;
         }
-        int ans=0;
-        for(int i=1;i<=100;i++){
-           if(count[i]==1){
-              ans=ans+i;  
-           }
+        int sum=0;
+        for(int i=1;i<101;i++){
+            if(count[i]==1){
+               sum+=i;
+            }
+           
         }
-        return ans;
+        return sum;
     }
 };
