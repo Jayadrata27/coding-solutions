@@ -47,34 +47,31 @@ Explanation: Sort the words in s to their original positions "Me1 Myself2 and3 I
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 8.3 MB (beats 92.87%)  
-**Submitted:** 2026-12-22T17:17:33.576Z  
+**Runtime:** 1 ms (beats 71.11%)  
+**Memory:** 8.3 MB (beats 93.01%)  
+**Submitted:** 2026-12-23T14:40:03.335Z  
 
 ```cpp
 class Solution {
 public:
     string sortSentence(string s) {
-         int n=s.size();
-         vector<string>position(10);
-         string word=" ";
-         for(int i=0;i<n;i++){
+        vector<string>position(10);
+        string word=" ";
+        for(int i=0;i<s.size();i++){
             if(s[i]>='1' && s[i]<='9'){
                 int index=s[i]-'0';
                 position[index]=word;
                 word.clear();
             }
             else{
-                word.push_back(s[i]);
+              word.push_back(s[i]);
             }
-         }
-         string ans;
-         for(int i=0;i<10;i++){
-             ans+=position[i];
-         }
-        return ans.erase(0, 1);
-         
-
+        }
+        string ans;
+        for(int i=1;i<=9;i++){
+           ans+=position[i];
+        }
+        return ans.erase(0,1);
     }
 };
 ```
