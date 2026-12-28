@@ -12,18 +12,18 @@ class Solution {
                     totalWater+=leftMax-arr[left];
                 }
                 else{
-                    leftMax=arr[left];
+                   leftMax=arr[left];
                 }
                 left++;
             }
             else{
-                if(rightMax>arr[right]){
-                    totalWater+=rightMax-arr[right];
-                }
-                else{
-                    rightMax=arr[right];
-                }
-                right--;
+               if(rightMax>arr[right]){
+                   totalWater+=rightMax-arr[right];
+               } 
+               else{
+                   rightMax=arr[right];
+               }
+               right--;
             }
         }
         return totalWater;
