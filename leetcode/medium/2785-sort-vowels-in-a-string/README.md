@@ -45,23 +45,23 @@ Explanation: There are no vowels in s (all characters in s are consonants), so w
 ## Solution
 
 **Language:** C++  
-**Runtime:** 11 ms (beats 90.93%)  
-**Memory:** 16.6 MB (beats 26.60%)  
-**Submitted:** 2026-12-16T19:17:55.530Z  
+**Runtime:** 13 ms (beats 79.31%)  
+**Memory:** 16.4 MB (beats 38.04%)  
+**Submitted:** 2026-12-28T18:09:10.445Z  
 
 ```cpp
 class Solution {
 public:
     string sortVowels(string s) {
-        vector<int>lower(26,0);
-        vector<int>upper(26,0);
-
-        for(int i=0;i<s.size();i++){
+        int n=s.size();
+        vector<int>upper(26);
+        vector<int>lower(26);
+        for(int i=0;i<n;i++){
             if(s[i]=='A' || s[i]=='E' || s[i]=='I' || s[i]=='O' || s[i]=='U'){
                 upper[s[i]-'A']++;
                 s[i]='#';
             }
-            else if(s[i]=='a' || s[i]=='e' || s[i]=='i' || s[i]=='o' || s[i]=='u'){
+            if(s[i]=='a' || s[i]=='e' || s[i]=='i' || s[i]=='o' || s[i]=='u'){
                 lower[s[i]-'a']++;
                 s[i]='#';
             }
@@ -70,15 +70,15 @@ public:
         for(int i=0;i<26;i++){
             char ch='A'+i;
             while(upper[i]){
-               ans+=ch;
-               upper[i]--;
+              ans+=ch;
+              upper[i]--;
             }
         }
         for(int i=0;i<26;i++){
             char ch='a'+i;
             while(lower[i]){
-              ans+=ch;
-              lower[i]--;
+                ans+=ch;
+                lower[i]--;
             }
         }
         int first=0,second=0;
