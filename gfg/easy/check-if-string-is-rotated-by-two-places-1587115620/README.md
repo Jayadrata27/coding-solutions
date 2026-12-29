@@ -4,9 +4,9 @@
 
 ## Problem
 
-Given two strings  **s1** and  **s2**. Return true if the string  **s2**  can be obtained by rotating (**in any direction**) string  **s1**  by  **exactly 2**  places, otherwise, false.
+Given two strings **s1** and **s2**. Return true if the string **s2** can be obtained by rotating (**in any direction**) string **s1** by **exactly 2** places, otherwise, false.
 
- **Note:**  Both rotations should be performed in same direction chosen initially.
+ **Note:** Both rotations should be performed in same direction chosen initially.
 
  **Examples:** 
 
@@ -15,16 +15,12 @@ Input: s1 = "amazon", s2 = "azonam"
 Output: true
 Explanation: "amazon" can be rotated anti-clockwise by two places, which will make it as "azonam".
 
-```
-
-```
+``` ```
 Input: s1 = "geeksforgeeks", s2 = "geeksgeeksfor"
 Output: false
 Explanation: If we rotate "geeksforgeeks" by two place in any direction, we won't get "geeksgeeksfor".
 
-```
-
-```
+``` ```
 Input: s1 = "ab", s2 = "ab"
 Output: true
 Explanation: If we rotate "ab" by two place in any direction, we always get "ab".
@@ -33,9 +29,9 @@ Explanation: If we rotate "ab" by two place in any direction, we always get "ab"
 ## Solution
 
 **Language:** C++  
-**Runtime:** N/A  
+**Runtime:** 0.05 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-12T15:29:54.728Z  
+**Submitted:** 2026-12-29T17:29:54.887Z  
 
 ```cpp
 class Solution {
@@ -43,24 +39,26 @@ class Solution {
     bool isRotated(string& s1, string& s2) {
         // code here
         int n=s1.size();
-        bool antiClockWise=true;
-        for(int i=0;i<n;i++){
-            if(s2[i]!=s1[(i+2)%n]){
-                antiClockWise=false;
-                break;
-            }
-        }
-        if(antiClockWise){
-           return true;
-        }
-        bool clockWise=true;
+        bool clockwise=true;
         for(int i=0;i<n;i++){
             if(s1[i]!=s2[(i+2)%n]){
-                clockWise=false;
+                clockwise=false;
                 break;
             }
         }
-        return clockWise;
+        if(clockwise){
+            return true;
+        }
+        bool anticlockwise=true;
+        for(int i=0;i<n;i++){
+            if(s2[i]!=s1[(i+2)%n]){
+              anticlockwise=false;
+              break;
+            }
+        }
+        return anticlockwise;
+     
+        
     }
 };
 
