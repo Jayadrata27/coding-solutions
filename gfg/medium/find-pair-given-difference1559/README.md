@@ -9,9 +9,9 @@ _Description not available._
 ## Solution
 
 **Language:** C++  
-**Runtime:** N/A  
+**Runtime:** 0.73 s  
 **Memory:** N/A  
-**Submitted:** 2026-11-29T14:26:26.423Z  
+**Submitted:** 2026-12-31T14:45:30.080Z  
 
 ```cpp
 class Solution {
@@ -38,7 +38,6 @@ class Solution {
         return false;
     }
 };
-
 ```
 
 ---
