@@ -43,9 +43,9 @@ Explanation: Your function can return either index number 1 where the peak eleme
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 8.1 MB  
-**Submitted:** 2027-01-01T17:00:39.361Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 12.5 MB (beats 81.91%)  
+**Submitted:** 2027-01-01T17:45:18.007Z  
 
 ```cpp
 class Solution {
@@ -59,8 +59,12 @@ public:
         if(nums[0]>nums[1]){
             return 0;
         }
+        if(nums[n-1]>nums[n-2]){
+            return n-1;
+        }
         while(start<=end){
             int mid=start+(end-start)/2;
+            if(mid==0) mid=1;
             if(nums[mid]>nums[mid-1] && nums[mid]>nums[mid+1]){
                 return mid;
             }
