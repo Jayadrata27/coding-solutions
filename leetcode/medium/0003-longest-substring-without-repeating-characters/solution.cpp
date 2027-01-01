@@ -4,7 +4,7 @@ public:
         int n=s.size();
         bool count[256]={0};
         int start=0,end=0;
-        int ans=INT_MIN;
+        int ans=0;
         while(end<n){
             while(count[s[end]]){
                  count[s[start]]=0;
