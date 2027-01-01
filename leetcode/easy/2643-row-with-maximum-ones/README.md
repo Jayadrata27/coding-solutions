@@ -4,9 +4,9 @@
 
 ## Problem
 
-Given a `m x n` binary matrix `mat`, find the  **0-indexed**  position of the row that contains the  **maximum**  count of  **ones,**  and the number of ones in that row.
+Given a `m x n` binary matrix `mat`, find the **0-indexed** position of the row that contains the **maximum** count of **ones,** and the number of ones in that row.
 
-In case there are multiple rows that have the maximum count of ones, the row with the  **smallest row number**  should be selected.
+In case there are multiple rows that have the maximum count of ones, the row with the **smallest row number** should be selected.
 
 Return *an array containing the index of the row, and the number of ones in it.* 
 
@@ -45,32 +45,31 @@ Explanation: The row indexed 1 has the maximum count of ones (2). So the answer 
 
  **Constraints:** 
 
-- m == mat.length 
-- n == mat[i].length 
-- 1 <= m, n <= 100 
-- mat[i][j] is either 0 or 1.
+- `m == mat.length` 
+- `n == mat[i].length` 
+- `1 <= m, n <= 100` 
+- `mat[i][j]` is either `0` or `1`.
 
 ## Solution
 
 **Language:** C++  
-**Runtime:** 7 ms (beats 25.50%)  
-**Memory:** 64.6 MB (beats 36.91%)  
-**Submitted:** 2026-12-13T21:20:06.004Z  
+**Runtime:** 5 ms (beats 48.75%)  
+**Memory:** 64.4 MB (beats 87.79%)  
+**Submitted:** 2027-01-01T09:03:52.270Z  
 
 ```cpp
 class Solution {
 public:
     vector<int> rowAndMaximumOnes(vector<vector<int>>& mat) {
-
         int rowSize=mat.size();
         int colSize=mat[0].size();
-        int maxOnes=0,rowIndex=0;
+         int maxOnes=0,rowIndex=0;
         for(int i=0;i<rowSize;i++){
             int count=0;
             for(int j=0;j<colSize;j++){
-                if(mat[i][j]==1){
-                   count++;
-                }
+              if(mat[i][j]==1){
+                 count++;
+              }
             }
             if(count>maxOnes){
                 maxOnes=count;
@@ -78,6 +77,7 @@ public:
             }
         }
         return {rowIndex,maxOnes};
+
     }
 };
 ```
