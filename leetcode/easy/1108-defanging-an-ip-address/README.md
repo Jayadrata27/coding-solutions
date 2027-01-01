@@ -6,7 +6,7 @@
 
 Given a valid (IPv4) IP `address`, return a defanged version of that IP address.
 
-A  *defanged IP address*  replaces every period `"."` with `"[.]"`.
+A *defanged IP address*  replaces every period `"."` with `"[.]"`.
 
  
 
@@ -32,23 +32,24 @@ Output: "255[.]100[.]50[.]0"
 
  **Constraints:** 
 
-- The given address is a valid IPv4 address.
+- The given `address` is a valid IPv4 address.
 
 ## Solution
 
 **Language:** C++  
-**Runtime:** 2 ms (beats 26.38%)  
-**Memory:** 7.6 MB (beats 54.96%)  
-**Submitted:** 2026-12-12T19:44:38.507Z  
+**Runtime:** 2 ms (beats 25.12%)  
+**Memory:** 7.9 MB (beats 9.24%)  
+**Submitted:** 2027-01-01T18:00:52.174Z  
 
 ```cpp
 class Solution {
 public:
     string defangIPaddr(string address) {
-        string ans;
-        for(int i=0;i<address.size();i++){
+        int n=address.size();
+        string ans="";
+        for(int i=0;i<n;i++){
             if(address[i]=='.'){
-               ans+="[.]";
+              ans+="[.]";
             }
             else{
                 ans.push_back(address[i]);
