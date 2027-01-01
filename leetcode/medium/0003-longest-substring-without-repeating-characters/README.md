@@ -48,9 +48,9 @@ Notice that the answer must be a substring, "pwke" is a subsequence and not a su
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 8 MB  
-**Submitted:** 2027-01-01T16:20:08.653Z  
+**Runtime:** 7 ms (beats 94.97%)  
+**Memory:** 18 MB (beats 94.23%)  
+**Submitted:** 2027-01-01T16:20:14.870Z  
 
 ```cpp
 class Solution {
@@ -59,7 +59,7 @@ public:
         int n=s.size();
         bool count[256]={0};
         int start=0,end=0;
-        int ans=INT_MIN;
+        int ans=0;
         while(end<n){
             while(count[s[end]]){
                  count[s[start]]=0;
