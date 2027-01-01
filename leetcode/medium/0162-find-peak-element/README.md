@@ -6,7 +6,7 @@
 
 A peak element is an element that is strictly greater than its neighbors.
 
-Given a  **0-indexed**  integer array `nums`, find a peak element, and return its index. If the array contains multiple peaks, return the index to  **any of the peaks**.
+Given a **0-indexed** integer array `nums`, find a peak element, and return its index. If the array contains multiple peaks, return the index to **any of the peaks**.
 
 You may imagine that `nums[-1] = nums[n] = -∞`. In other words, an element is always considered to be strictly greater than a neighbor that is outside the array.
 
@@ -36,16 +36,16 @@ Explanation: Your function can return either index number 1 where the peak eleme
 
  **Constraints:** 
 
-- 1 <= nums.length <= 1000
-- -231 <= nums[i] <= 231 - 1
-- nums[i] != nums[i + 1] for all valid i.
+- `1 <= nums.length <= 1000`
+- `-231 <= nums[i] <= 231 - 1`
+- `nums[i] != nums[i + 1]` for all valid `i`.
 
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 12.5 MB (beats 85.36%)  
-**Submitted:** 2026-11-23T21:18:26.582Z  
+**Runtime:** 0 ms  
+**Memory:** 8.1 MB  
+**Submitted:** 2027-01-01T17:00:39.361Z  
 
 ```cpp
 class Solution {
@@ -54,19 +54,13 @@ public:
         int n=nums.size();
         int start=0,end=n-1;
         if(n==1){
-            return 0;
+          return 0;
         }
         if(nums[0]>nums[1]){
             return 0;
         }
-        if(nums[n-1]>nums[n-2]){
-            return n-1;
-        }
         while(start<=end){
             int mid=start+(end-start)/2;
-            if(mid==0){
-                mid++;
-            }
             if(nums[mid]>nums[mid-1] && nums[mid]>nums[mid+1]){
                 return mid;
             }
