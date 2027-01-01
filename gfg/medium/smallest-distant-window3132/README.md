@@ -27,9 +27,9 @@ Explanation: There are multiple substring with smallest length that contains all
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0.03 s  
+**Runtime:** 0.04 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-20T16:25:06.829Z  
+**Submitted:** 2027-01-01T08:24:57.747Z  
 
 ```cpp
 class Solution {
@@ -37,26 +37,27 @@ class Solution {
     int findSubString(string& s) {
         // code here
         int n=s.size();
-        bool freq[256]={0};
-        int totalCount=0;
+        int count[256]={0};
+        int Totalunique=0;
         for(int i=0;i<n;i++){
-            if(freq[s[i]]==0){
-                freq[s[i]]=1;
-                totalCount++;
+            if(count[s[i]]==0){
+                count[s[i]]=1;
+                Totalunique++;
             }
         }
-        int start=0,end=0,ans=n;
-        int count[256]={0};
+        int start=0,end=0;
+        int freq[256]={0};
         int unique=0;
+        int ans=n;
         while(end<n){
-            count[s[end]]++;
-            if(count[s[end]]==1){
+            freq[s[end]]++;
+            if(freq[s[end]]==1){
                 unique++;
             }
-            while(totalCount==unique){
+            while(Totalunique==unique){
                 ans=min(ans,end-start+1);
-                count[s[start]]--;
-                if(count[s[start]]==0){
+                freq[s[start]]--;
+                if(freq[s[start]]==0){
                     unique--;
                 }
                 start++;
