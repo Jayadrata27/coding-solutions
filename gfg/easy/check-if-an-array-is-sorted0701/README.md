@@ -4,7 +4,7 @@
 
 ## Problem
 
-Given an array  **arr[]**, check whether it is sorted in non-decreasing order. Return true if it is sorted otherwise false.
+Given an array **arr[]**, check whether it is sorted in non-decreasing order. Return true if it is sorted otherwise false.
 
  **Examples:** 
 
@@ -12,9 +12,7 @@ Given an array  **arr[]**, check whether it is sorted in non-decreasing order. R
 Input: arr[] = [10, 20, 30, 40, 50]
 Output: true
 Explanation: The given array is sorted.
-```
-
-```
+``` ```
 Input: arr[] = [90, 80, 100, 70, 40, 30]
 Output: false
 Explanation: The given array is not sorted.
@@ -23,9 +21,9 @@ Explanation: The given array is not sorted.
 ## Solution
 
 **Language:** C++  
-**Runtime:** N/A  
+**Runtime:** 0.31 s  
 **Memory:** N/A  
-**Submitted:** 2026-11-23T06:39:09.001Z  
+**Submitted:** 2027-01-02T17:34:12.813Z  
 
 ```cpp
 class Solution {
