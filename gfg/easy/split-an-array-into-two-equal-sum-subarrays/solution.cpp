@@ -5,12 +5,13 @@ class Solution {
         int n=arr.size();
         int totalSum=0;
         for(int i=0;i<n;i++){
-             totalSum+=arr[i];
+            totalSum+=arr[i];
         }
-        int target=totalSum/2;
         if(totalSum%2==1){
             return false;
         }
+        int target=totalSum/2;
+    
         int sum=0;
         for(int i=0;i<n-1;i++){
             sum+=arr[i];
